@@ -1,36 +1,38 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: express-depl
+  name: profile-depl
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
-      app: express-pod
+      app: profile-pod
   template:
     metadata:
       labels:
-        app: express-pod
+        app: profile-pod
     spec:
       containers:
-      - image: mongo-express:1.0.2
-        name: express
+      - image: joeomahony/profile-app:00ac36bb
+        name: profile-app
         env:
-        - name: ME_CONFIG_MONGODB_ADMINUSERNAME
-          value: "admin"
-        - name: ME_CONFIG_MONGODB_ADMINPASSWORD
+        - name: IMAGE
+          value: "profile-1"
+        - name: MONGO_PASS
           value: "secret"
-        - name: ME_CONFIG_MONGODB_SERVER
-          value: "mongo-0.mongo-svc"
+        - name: MONGO_HOST
+          value: "profile-db-0.profile-db-svc"
+        ports:
+          - containerPort: 3000
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: express-svc
+  name: profile-svc
 spec:
   ports:
-  - port: 8081
+  - port: 8080
     protocol: TCP
-    targetPort: 8081
+    targetPort: 3000
   selector:
-    app: express-pod
+    app: profile-pod

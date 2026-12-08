@@ -3,7 +3,7 @@ kind: StatefulSet
 metadata:
   name: profile-db
 spec:
-  serviceName: proile-db-svc
+  serviceName: profile-db-svc
   replicas: 1
   selector: 
     matchLabels:
