@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: mongo-pv
+  name: profile-pv
 spec:
   capacity:
     storage: 1Gi
@@ -12,12 +12,12 @@ spec:
   storageClassName: manual
   # A local volume exists on one node only.
   local:
-    path: /mnt/mongo-data
+    path: /mnt/profile-data
   # The node that has this volume:
   nodeAffinity:
     required:
       nodeSelectorTerms:
         - matchExpressions:
-          - key: mongo-data
+          - key: profile-data
             operator: In
             values: ["true"]
